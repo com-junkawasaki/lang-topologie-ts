@@ -1,0 +1,131 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/lang-topologie-ts
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.phonosematictopology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/lang-topologie-ts")
+  (:iri-base "https://itonami.cloud/ns/phonosematic-topology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :phonosematic-topology/PhonologicalTopology
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :phonosematic-topology/entityId)
+    (:required [:phonosematic-topology/entityId :phonosematic-topology/topologyType :phonosematic-topology/nodeCount :phonosematic-topology/edgeCount :phonosematic-topology/density :phonosematic-topology/exportTimestamp])
+    (:invariant "Every node in a ring topology must have exactly two incoming and two outgoing edges, forming a single closed cycle.")
+    (:meaning "Represents the ring topology model where phonological relationships form a closed loop, as observed in Japanese."))
+
+  (class :phonosematic-topology/LanguageFamily
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :phonosematic-topology/entityId)
+    (:required [:phonosematic-topology/entityId :phonosematic-topology/familyName :phonosematic-topology/romajiName :phonosematic-topology/speakerCount :phonosematic-topology/isAttested])
+    (:invariant "A tree topology must have exactly one root node and no cycles; every non-root node has exactly one parent.")
+    (:meaning "Represents the tree topology model where phonological relationships branch hierarchically, as observed in English."))
+
+  (class :phonosematic-topology/PhonemeNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :phonosematic-topology/entityId)
+    (:required [:phonosematic-topology/entityId :phonosematic-topology/phonemeSymbol :phonosematic-topology/romajiLabel :phonosematic-topology/phonologicalWeight :phonosematic-topology/isTerminal])
+    (:invariant "A lattice topology must be a partially ordered set where every pair of elements has a unique supremum and infimum.")
+    (:meaning "Represents the lattice topology model where phonological relationships form a multi-dimensional grid, as observed in Chinese."))
+
+  (class :phonosematic-topology/TopologyEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :phonosematic-topology/entityId)
+    (:required [:phonosematic-topology/entityId :phonosematic-topology/edgeWeight :phonosematic-topology/isDirected :phonosematic-topology/relationshipType])
+    (:invariant "A layered topology must have at least two distinct layers with no cross-layer cycles; edges only connect nodes within the same layer or betw")
+    (:meaning "Represents the layered topology model where phonological relationships are organized in horizontal strata, as observed in Semitic languages."))
+
+  (class :phonosematic-topology/VisualizationArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :phonosematic-topology/entityId)
+    (:required [:phonosematic-topology/entityId :phonosematic-topology/artifactPath :phonosematic-topology/renderEngine :phonosematic-topology/shaderFile :phonosematic-topology/renderTimestamp])
+    (:invariant "A linear topology must have exactly one path visiting all nodes in sequence with no branching or cycles.")
+    (:meaning "Represents the linear topology model where phonological relationships follow a sequential chain, as observed in Turkish."))
+
+  (class :phonosematic-topology/TopologyDataset
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :phonosematic-topology/entityId)
+    (:required [:phonosematic-topology/entityId :phonosematic-topology/datasetPath :phonosematic-topology/formatVersion :phonosematic-topology/recordCount :phonosematic-topology/lastModified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A JSON dataset file containing exported topology data for a specific language or topology type."))
+
+  (relation :phonosematic-topology/hasPhonemeNode
+    (:from :phonosematic-topology/PhonologicalTopology)
+    (:to :phonosematic-topology/PhonemeNode)
+    (:foreign-key :phonosematic-topology/entityId))
+
+  (relation :phonosematic-topology/classifiesLanguage
+    (:from :phonosematic-topology/LanguageFamily)
+    (:to :phonosematic-topology/PhonologicalTopology)
+    (:foreign-key :phonosematic-topology/entityId))
+
+  (relation :phonosematic-topology/rendersTopology
+    (:from :phonosematic-topology/VisualizationArtifact)
+    (:to :phonosematic-topology/PhonologicalTopology)
+    (:foreign-key :phonosematic-topology/entityId))
+
+  (relation :phonosematic-topology/containsDataset
+    (:from :phonosematic-topology/PhonologicalTopology)
+    (:to :phonosematic-topology/TopologyDataset)
+    (:foreign-key :phonosematic-topology/entityId))
+
+  (cross-relation :phonosematic-topology/phonosematicTopologyToRepositoryAnchor
+    (:from :phonosematic-topology/PhonologicalTopology)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :phonosematic-topology/repositoryAnchorId))
+
+  (cross-relation :phonosematic-topology/phonosematicTopologyToCanonicalParent
+    (:from :phonosematic-topology/PhonologicalTopology)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :phonosematic-topology/canonicalTargetId))
+
+  (action :phonosematic-topology/export-topology-json
+    (:target :phonosematic-topology/TopologyDataset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Exports a phonological topology into a JSON dataset file using the export-topologies script."))
+
+  (action :phonosematic-topology/render-gpu-visualization
+    (:target :phonosematic-topology/VisualizationArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a TypeGPU/WebGPU rendering pass for a phonological topology using WGSL shaders."))
+
+  (action :phonosematic-topology/register-language-family
+    (:target :phonosematic-topology/LanguageFamily)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new language family with associated phonological topology classifications."))
+
+  (action :phonosematic-topology/update-phoneme-weight
+    (:target :phonosematic-topology/PhonemeNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adjusts the phonological weight or salience of a phoneme node based on corpus analysis."))
+
+  (action :phonosematic-topology/validate-topology-structure
+    (:target :phonosematic-topology/PhonologicalTopology)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs structural validation checks on a topology to ensure graph consistency and connectivity."))
+
+)

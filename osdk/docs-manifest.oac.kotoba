@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/lang-topologie-ts
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.phonosematictopology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/lang-topologie-ts")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 1625)
+    (:md/sha256 "dd87e890d7ff797ffd01bc3ff859a7342ecac43e8d98826e01414062e6d49f1a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "computational_linguistic_topology.md")
+    (:md/role :doc)
+    (:md/bytes 5582)
+    (:md/sha256 "9b33fb776462321ec473e6fb6eaaaa72ee1bead279cd57e5cdb68218868c41ab"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "design.md")
+    (:md/role :doc)
+    (:md/bytes 20412)
+    (:md/sha256 "79cfd4b25131172ed49db9dce96c8ab552e082594379fa2f2fe438f0b9dbb528"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "language_topology_paper.md")
+    (:md/role :doc)
+    (:md/bytes 11932)
+    (:md/sha256 "390034ac1ceb75a1dc5acc20700f292bbc2a56f93548f67784693095e985456d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "phonosematic_computational_topologies_paper.md")
+    (:md/role :doc)
+    (:md/bytes 18090)
+    (:md/sha256 "f32d858051875b87c935856e163bbcf9321e3f66ce76cef057584e35908fbfe3"))
+
+)

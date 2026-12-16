@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-lang-topologie-ts-v1",
+  "ontologyApiName": "comJunkawasakiLangTopologieTs",
+  "ontologySha256": "9cf6f2c7eb501ea8d9e2eddd1f44c18e839b42f0cd090f65de0e74453f662e39",
+  "ontologyMetadataSha256": "8e71cdb8ef2ab184877757e1add0fa1da5e4fb955ac95e9a49eec42dd17547fc",
+  "sdkTreeSha256": "e8caa67314f8fc1d580e5b71044c85597bfe58c68c8f8803bc53207cae685e51",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7c2727f8c0abfe8b4c0faca90050a726dc7907acfe9cc7898f5409b7c8b984c8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b65d61af53b8bb933c70648f14770d8a381a530f4044cdcf639e95d40d4c6e4b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7842b0b2c61091920d001273d66a84bf3311741651c210c7ddc2f02d36689656"
+    },
+    {
+      "path": "sdk/ontology/actions/exportTopologyJson.ts",
+      "sha256": "4a290814e13597121e205995b6a196fabb9a3d442ca7fa64571f84815b532a7f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerLanguageFamily.ts",
+      "sha256": "382583fc7dca8876e83f5adea2f0097be7f0186f756ca113b17ee4d6fd1e31b1"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGpuVisualization.ts",
+      "sha256": "5dc6e954313a17dd67cd5611da559275bb608b92986fe4daf080f8d5c2988032"
+    },
+    {
+      "path": "sdk/ontology/actions/updatePhonemeWeight.ts",
+      "sha256": "ecb018e44fffb1de8e8cb403e840d7ec3b53cc79a2b2bff5832c7f64c36af958"
+    },
+    {
+      "path": "sdk/ontology/actions/validateTopologyStructure.ts",
+      "sha256": "510520b3dabf3fff1a5ae782d5bca305cc5613444506beacb27f1e30e3cbcf15"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8cffe231aadc09db491ea0415dae0e799d5cd97bd97e0919566e47675c9b2721"
+    },
+    {
+      "path": "sdk/ontology/objects/LanguageFamily.ts",
+      "sha256": "c489c04f82f75ef5e5f5f3bf730b8584560b72a7af4740ad0a4d333b2eb8f74d"
+    },
+    {
+      "path": "sdk/ontology/objects/PhonemeNode.ts",
+      "sha256": "2f4ead34df551796f37845d2674a62a1c3e98c8f67cb91b9327101965a1db47f"
+    },
+    {
+      "path": "sdk/ontology/objects/PhonologicalTopology.ts",
+      "sha256": "e0180b46c76b421e9400e0fc575f1b94cdd977b88ffe8a10fcaae75b4ae0a6e8"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "5673a42424f26f42e56ea0a9a2962e956fa4cb2a89c769e79dedda5a1a8ac720"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "c7e1211c31177236b6ee5b9be30f1154ce76a74443364f9d478158573343b5ca"
+    },
+    {
+      "path": "sdk/ontology/objects/TopologyDataset.ts",
+      "sha256": "52a5da32e92ad7b7ada492fedfb82514a5f4405d5a37bebf8c670bc6889b95b8"
+    },
+    {
+      "path": "sdk/ontology/objects/TopologyEdge.ts",
+      "sha256": "abcb79e2e53286a6671f775d82cc8705ee40cc8354b4d630e0349223b0b3a3f6"
+    },
+    {
+      "path": "sdk/ontology/objects/VisualizationArtifact.ts",
+      "sha256": "2cae46a148b50ff897c5aef17534b133a5bf91157527dd9234e89945c5c97af6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
